@@ -1,0 +1,753 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="theme-color" content="#0a0a0a">
+    <title>Minh Thắng VIP | Free Fire Tool</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            background: #0a0a0a;
+            min-height: 100vh;
+            color: #fff;
+        }
+
+        .bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #0a0a0a 0%, #1a1a2e 50%, #0f3460 100%);
+            z-index: -2;
+        }
+
+        .bg::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at 20% 30%, rgba(255,215,0,0.08), transparent 60%);
+        }
+
+        .container {
+            max-width: 500px;
+            margin: 0 auto;
+            padding: 24px 16px;
+            min-height: 100vh;
+        }
+
+        /* Header */
+        .header {
+            text-align: center;
+            margin-bottom: 24px;
+        }
+
+        .logo {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, #1a1a2e, #0f3460);
+            border-radius: 24px;
+            margin: 0 auto 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid rgba(255,215,0,0.3);
+        }
+
+        .logo span {
+            font-size: 40px;
+            font-weight: 800;
+            background: linear-gradient(135deg, #ffd700, #ff8c00);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        h1 {
+            font-size: 24px;
+            font-weight: 700;
+            background: linear-gradient(135deg, #fff, #ccc);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .badge {
+            display: inline-block;
+            background: rgba(255,215,0,0.15);
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 10px;
+            font-weight: 600;
+            color: #ffd700;
+            margin-top: 8px;
+        }
+
+        /* Key Section */
+        .key-section {
+            background: rgba(255,255,255,0.05);
+            backdrop-filter: blur(20px);
+            border-radius: 24px;
+            padding: 20px;
+            margin-bottom: 20px;
+            border: 1px solid rgba(255,215,0,0.15);
+        }
+
+        .key-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 16px;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .key-header h3 {
+            font-size: 16px;
+            font-weight: 600;
+        }
+
+        .expiry {
+            font-size: 12px;
+            color: #ffd700;
+            background: rgba(255,215,0,0.1);
+            padding: 4px 10px;
+            border-radius: 20px;
+        }
+
+        .input-group {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 12px;
+        }
+
+        .input-group input {
+            flex: 1;
+            background: rgba(255,255,255,0.1);
+            border: 1px solid rgba(255,215,0,0.2);
+            border-radius: 40px;
+            padding: 14px 18px;
+            color: #fff;
+            font-size: 14px;
+            outline: none;
+        }
+
+        .input-group input:focus {
+            border-color: #ffd700;
+        }
+
+        .key-btn {
+            background: linear-gradient(135deg, #ffd700, #ff8c00);
+            border: none;
+            border-radius: 40px;
+            padding: 0 24px;
+            color: #000;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .key-btn:active {
+            transform: scale(0.96);
+        }
+
+        .status {
+            font-size: 12px;
+            padding: 8px;
+            border-radius: 12px;
+            text-align: center;
+        }
+
+        .status.active {
+            background: rgba(76, 175, 80, 0.2);
+            color: #4caf50;
+        }
+
+        .status.inactive {
+            background: rgba(244, 67, 54, 0.2);
+            color: #f44336;
+        }
+
+        /* Features Section */
+        .features-section {
+            background: rgba(255,255,255,0.05);
+            backdrop-filter: blur(20px);
+            border-radius: 24px;
+            padding: 20px;
+            margin-bottom: 20px;
+            border: 1px solid rgba(255,255,255,0.05);
+            display: none;
+        }
+
+        .features-section.show {
+            display: block;
+        }
+
+        .section-title {
+            font-size: 16px;
+            font-weight: 600;
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .feature-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .feature-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px;
+            background: rgba(255,255,255,0.03);
+            border-radius: 16px;
+        }
+
+        .feature-info {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex: 1;
+        }
+
+        .feature-icon {
+            width: 40px;
+            height: 40px;
+            background: rgba(255,215,0,0.1);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+        }
+
+        .feature-text h4 {
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 2px;
+        }
+
+        .feature-text p {
+            font-size: 11px;
+            color: #888;
+        }
+
+        .support-badge {
+            background: rgba(255,215,0,0.15);
+            padding: 4px 8px;
+            border-radius: 12px;
+            font-size: 10px;
+            color: #ffd700;
+            font-weight: 600;
+            margin-left: 8px;
+        }
+
+        /* Toggle Switch */
+        .toggle {
+            position: relative;
+            width: 52px;
+            height: 28px;
+            flex-shrink: 0;
+        }
+
+        .toggle input {
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+
+        .slider {
+            position: absolute;
+            cursor: pointer;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: #444;
+            transition: 0.3s;
+            border-radius: 34px;
+        }
+
+        .slider:before {
+            position: absolute;
+            content: "";
+            height: 22px;
+            width: 22px;
+            left: 3px;
+            bottom: 3px;
+            background-color: white;
+            transition: 0.3s;
+            border-radius: 50%;
+        }
+
+        input:checked + .slider {
+            background: linear-gradient(135deg, #ffd700, #ff8c00);
+        }
+
+        input:checked + .slider:before {
+            transform: translateX(24px);
+        }
+
+        /* Info Cards */
+        .info-cards {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+
+        .info-card {
+            background: rgba(255,255,255,0.05);
+            backdrop-filter: blur(20px);
+            border-radius: 20px;
+            padding: 16px;
+            text-align: center;
+            border: 1px solid rgba(255,255,255,0.05);
+        }
+
+        .info-number {
+            font-size: 22px;
+            font-weight: 700;
+            color: #ffd700;
+        }
+
+        .info-label {
+            font-size: 11px;
+            color: #666;
+            margin-top: 4px;
+        }
+
+        /* Footer */
+        .footer {
+            text-align: center;
+            padding-top: 16px;
+            font-size: 11px;
+            color: #444;
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.8);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-content {
+            background: #1a1a2e;
+            border-radius: 28px;
+            padding: 24px;
+            width: 280px;
+            text-align: center;
+            border: 1px solid rgba(255,215,0,0.3);
+        }
+
+        .modal-content h3 {
+            margin-bottom: 12px;
+        }
+
+        .modal-content p {
+            font-size: 14px;
+            color: #ccc;
+            margin-bottom: 20px;
+        }
+
+        .modal-btn {
+            background: linear-gradient(135deg, #ffd700, #ff8c00);
+            border: none;
+            padding: 12px 24px;
+            border-radius: 40px;
+            color: #000;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        @media (max-width: 480px) {
+            .container {
+                padding: 16px 12px;
+            }
+            .key-header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            .feature-item {
+                flex-wrap: wrap;
+                gap: 10px;
+            }
+            .support-badge {
+                margin-left: 52px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="bg"></div>
+    
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <div class="logo">
+                <span>M</span>
+            </div>
+            <h1>MINH THẮNG VIP</h1>
+            <div class="badge">⭐ FREE FIRE TOOL ⭐</div>
+        </div>
+
+        <!-- Key Section -->
+        <div class="key-section">
+            <div class="key-header">
+                <h3>🔑 KÍCH HOẠT VIP</h3>
+                <div class="expiry" id="expiryText">Chưa kích hoạt</div>
+            </div>
+            <div class="input-group">
+                <input type="text" id="keyInput" placeholder="Nhập mã key VIP">
+                <button class="key-btn" onclick="activateKey()">Kích hoạt</button>
+            </div>
+            <div class="status inactive" id="statusText">⚠️ Chưa kích hoạt - Nhập key để sử dụng</div>
+        </div>
+
+        <!-- Features Section -->
+        <div class="features-section" id="featuresSection">
+            <div class="section-title">
+                <span>🎮</span> TÍNH NĂNG HỖ TRợ FREE FIRE
+            </div>
+            <div class="feature-list">
+                <!-- Tính năng 1: Tăng tốc độ game -->
+                <div class="feature-item">
+                    <div class="feature-info">
+                        <div class="feature-icon">⚡</div>
+                        <div class="feature-text">
+                            <h4>Tăng tốc độ game <span class="support-badge">Hỗ trợ</span></h4>
+                            <p>Chạy nhanh hơn, di chuyển mượt mà</p>
+                        </div>
+                    </div>
+                    <label class="toggle">
+                        <input type="checkbox" id="toggleSpeed" disabled>
+                        <span class="slider"></span>
+                    </label>
+                </div>
+
+                <!-- Tính năng 2: Aimlock -->
+                <div class="feature-item">
+                    <div class="feature-info">
+                        <div class="feature-icon">🎯</div>
+                        <div class="feature-text">
+                            <h4>Aimlock <span class="support-badge">Hỗ trợ</span></h4>
+                            <p>Khóa mục tiêu, bắn chuẩn xác</p>
+                        </div>
+                    </div>
+                    <label class="toggle">
+                        <input type="checkbox" id="toggleAimlock" disabled>
+                        <span class="slider"></span>
+                    </label>
+                </div>
+
+                <!-- Tính năng 3: No Recoil -->
+                <div class="feature-item">
+                    <div class="feature-info">
+                        <div class="feature-icon">🔫</div>
+                        <div class="feature-text">
+                            <h4>No Recoil <span class="support-badge">Hỗ trợ</span></h4>
+                            <p>Không giật súng, bắn ổn định</p>
+                        </div>
+                    </div>
+                    <label class="toggle">
+                        <input type="checkbox" id="toggleNoRecoil" disabled>
+                        <span class="slider"></span>
+                    </label>
+                </div>
+
+                <!-- Tính năng 4: Nhẹ tâm -->
+                <div class="feature-item">
+                    <div class="feature-info">
+                        <div class="feature-icon">🍃</div>
+                        <div class="feature-text">
+                            <h4>Nhẹ tâm <span class="support-badge">Hỗ trợ</span></h4>
+                            <p>Giảm lag, tối ưu FPS, chơi mượt</p>
+                        </div>
+                    </div>
+                    <label class="toggle">
+                        <input type="checkbox" id="toggleLight" disabled>
+                        <span class="slider"></span>
+                    </label>
+                </div>
+            </div>
+            <div style="margin-top: 16px; padding: 10px; background: rgba(255,215,0,0.05); border-radius: 12px; text-align: center; font-size: 12px; color: #ffd700;">
+                ⚡ Các tính năng đều đã được tối ưu và hỗ trợ tốt nhất
+            </div>
+        </div>
+
+        <!-- Info Cards -->
+        <div class="info-cards">
+            <div class="info-card">
+                <div class="info-number" id="remainingDays">0</div>
+                <div class="info-label">Ngày còn lại</div>
+            </div>
+            <div class="info-card">
+                <div class="info-number" id="activeFeatures">0</div>
+                <div class="info-label">Tính năng đang bật</div>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <div class="footer">
+            <p>© 2025 Minh Thắng VIP - Bản quyền độc quyền</p>
+        </div>
+    </div>
+
+    <!-- Modal -->
+    <div class="modal" id="modal">
+        <div class="modal-content">
+            <h3 id="modalTitle">Thông báo</h3>
+            <p id="modalMessage">Nội dung thông báo</p>
+            <button class="modal-btn" onclick="closeModal()">Đóng</button>
+        </div>
+    </div>
+
+    <script>
+        // ========== DANH SÁCH KEY ==========
+        const validKeys = {
+            "MTV2025-001": { expiry: "2025-12-31", status: "active" },
+            "MTV2025-002": { expiry: "2026-01-31", status: "active" },
+            "MTV2025-003": { expiry: "2026-03-15", status: "active" },
+            "VIP-MTV-001": { expiry: "2026-12-31", status: "active" },
+            "DEMO-7DAY": { expiry: new Date(Date.now() + 7*24*60*60*1000).toISOString().split('T')[0], status: "active" },
+            "DEMO-30DAY": { expiry: new Date(Date.now() + 30*24*60*60*1000).toISOString().split('T')[0], status: "active" },
+            "FREE-TRIAL": { expiry: new Date(Date.now() + 3*24*60*60*1000).toISOString().split('T')[0], status: "active" }
+        };
+
+        let currentKey = null;
+        let isActive = false;
+
+        // DOM Elements
+        const keyInput = document.getElementById('keyInput');
+        const statusText = document.getElementById('statusText');
+        const expiryText = document.getElementById('expiryText');
+        const remainingDaysSpan = document.getElementById('remainingDays');
+        const activeFeaturesSpan = document.getElementById('activeFeatures');
+        const featuresSection = document.getElementById('featuresSection');
+
+        // Feature toggles (4 tính năng mới)
+        const toggles = {
+            speed: document.getElementById('toggleSpeed'),
+            aimlock: document.getElementById('toggleAimlock'),
+            norecoil: document.getElementById('toggleNoRecoil'),
+            light: document.getElementById('toggleLight')
+        };
+
+        // Tên hiển thị cho từng tính năng
+        const featureNames = {
+            speed: 'Tăng tốc độ game',
+            aimlock: 'Aimlock',
+            norecoil: 'No Recoil',
+            light: 'Nhẹ tâm'
+        };
+
+        // Helper functions
+        function showModal(title, message) {
+            document.getElementById('modalTitle').textContent = title;
+            document.getElementById('modalMessage').textContent = message;
+            document.getElementById('modal').style.display = 'flex';
+        }
+
+        function closeModal() {
+            document.getElementById('modal').style.display = 'none';
+        }
+
+        function formatDate(dateString) {
+            const date = new Date(dateString);
+            return date.toLocaleDateString('vi-VN');
+        }
+
+        function calculateDaysRemaining(expiryDate) {
+            const today = new Date();
+            today.setHours(0, 0, 0, 0);
+            const expiry = new Date(expiryDate);
+            expiry.setHours(0, 0, 0, 0);
+            const diffTime = expiry - today;
+            const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
+            return diffDays;
+        }
+
+        function updateActiveFeaturesCount() {
+            let count = 0;
+            for (const toggle of Object.values(toggles)) {
+                if (toggle.checked) count++;
+            }
+            activeFeaturesSpan.textContent = count;
+        }
+
+        function saveFeaturesState() {
+            if (!isActive) return;
+            const state = {};
+            for (const [key, toggle] of Object.entries(toggles)) {
+                state[key] = toggle.checked;
+            }
+            localStorage.setItem('mtv_features_' + currentKey, JSON.stringify(state));
+        }
+
+        function loadFeaturesState() {
+            if (!isActive || !currentKey) return;
+            const saved = localStorage.getItem('mtv_features_' + currentKey);
+            if (saved) {
+                const state = JSON.parse(saved);
+                for (const [key, value] of Object.entries(state)) {
+                    if (toggles[key]) {
+                        toggles[key].checked = value;
+                    }
+                }
+            } else {
+                for (const toggle of Object.values(toggles)) {
+                    toggle.checked = false;
+                }
+            }
+            updateActiveFeaturesCount();
+        }
+
+        // Enable/disable features
+        function setFeaturesEnabled(enabled) {
+            for (const toggle of Object.values(toggles)) {
+                toggle.disabled = !enabled;
+            }
+        }
+
+        // Show/hide features section
+        function setFeaturesSectionVisible(visible) {
+            if (visible) {
+                featuresSection.classList.add('show');
+            } else {
+                featuresSection.classList.remove('show');
+            }
+        }
+
+        // Activate key
+        function activateKey() {
+            const inputKey = keyInput.value.trim().toUpperCase();
+            
+            if (!inputKey) {
+                showModal('Lỗi', 'Vui lòng nhập mã key!');
+                return;
+            }
+            
+            if (validKeys[inputKey]) {
+                const keyInfo = validKeys[inputKey];
+                const daysRemaining = calculateDaysRemaining(keyInfo.expiry);
+                
+                if (daysRemaining < 0) {
+                    showModal('Key đã hết hạn', `Key đã hết hạn từ ngày ${formatDate(keyInfo.expiry)}. Vui lòng liên hệ admin để gia hạn!`);
+                    statusText.className = 'status inactive';
+                    statusText.innerHTML = '❌ Key đã hết hạn - Vui lòng liên hệ admin';
+                    expiryText.innerHTML = 'Hết hạn';
+                    remainingDaysSpan.textContent = '0';
+                    isActive = false;
+                    setFeaturesEnabled(false);
+                    setFeaturesSectionVisible(false);
+                    return;
+                }
+                
+                currentKey = inputKey;
+                isActive = true;
+                
+                // Update UI
+                statusText.className = 'status active';
+                statusText.innerHTML = '✅ Đã kích hoạt VIP - Đang sử dụng các tính năng';
+                expiryText.innerHTML = `Hết hạn: ${formatDate(keyInfo.expiry)}`;
+                remainingDaysSpan.textContent = daysRemaining;
+                
+                // Hiện section tính năng
+                setFeaturesSectionVisible(true);
+                
+                // Load saved features state
+                loadFeaturesState();
+                setFeaturesEnabled(true);
+                
+                // Lưu key
+                localStorage.setItem('mtv_current_key', currentKey);
+                
+                showModal('Kích hoạt thành công', `Chào mừng VIP! Bạn còn ${daysRemaining} ngày sử dụng. Hãy bật các tính năng bên dưới!`);
+                
+                // Add event listeners for saving
+                for (const [feature, toggle] of Object.entries(toggles)) {
+                    toggle.removeEventListener('change', saveFeaturesState);
+                    toggle.addEventListener('change', function() {
+                        if (isActive) {
+                            const status = this.checked ? 'bật' : 'tắt';
+                            showModal('Thông báo', `${featureNames[feature]} đã được ${status}!`);
+                            updateActiveFeaturesCount();
+                            saveFeaturesState();
+                        }
+                    });
+                }
+                
+            } else {
+                showModal('Key không hợp lệ', 'Mã key không tồn tại. Vui lòng kiểm tra lại hoặc liên hệ admin để được hỗ trợ!');
+            }
+        }
+
+        // Check saved activation on page load
+        function checkSavedActivation() {
+            const savedKey = localStorage.getItem('mtv_current_key');
+            if (savedKey && validKeys[savedKey]) {
+                const keyInfo = validKeys[savedKey];
+                const daysRemaining = calculateDaysRemaining(keyInfo.expiry);
+                if (daysRemaining > 0) {
+                    currentKey = savedKey;
+                    isActive = true;
+                    keyInput.value = savedKey;
+                    statusText.className = 'status active';
+                    statusText.innerHTML = '✅ Đã kích hoạt VIP - Đang sử dụng các tính năng';
+                    expiryText.innerHTML = `Hết hạn: ${formatDate(keyInfo.expiry)}`;
+                    remainingDaysSpan.textContent = daysRemaining;
+                    setFeaturesSectionVisible(true);
+                    loadFeaturesState();
+                    setFeaturesEnabled(true);
+                    
+                    // Re-add event listeners
+                    for (const [feature, toggle] of Object.entries(toggles)) {
+                        toggle.removeEventListener('change', saveFeaturesState);
+                        toggle.addEventListener('change', function() {
+                            if (isActive) {
+                                updateActiveFeaturesCount();
+                                saveFeaturesState();
+                            }
+                        });
+                    }
+                } else {
+                    localStorage.removeItem('mtv_current_key');
+                }
+            }
+        }
+
+        // Initialize
+        checkSavedActivation();
+        
+        // Close modal when clicking outside
+        document.getElementById('modal').addEventListener('click', function(e) {
+            if (e.target === this) closeModal();
+        });
+    </script>
+</body>
+</html>
